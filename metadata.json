@@ -1,0 +1,6 @@
+{
+  "name": "Alder Bank",
+  "description": "Personal and private banking workspace for managing checking and savings accounts, transfers, payment cards, and savings vaults.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
