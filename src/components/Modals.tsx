@@ -29,15 +29,16 @@ export const ReceiveModal: React.FC<ReceiveModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div className="fixed inset-0 bg-black/70 backdrop-blur-xs" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="receive-modal-title"
-        className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-[#1E1E22] p-6 text-white shadow-2xl"
+        className="relative z-10 w-full max-w-md rounded-t-3xl sm:rounded-2xl border border-white/10 bg-[#1E1E22] px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6 text-white shadow-2xl max-h-[90dvh] overflow-y-auto"
       >
-        <div className="flex items-center justify-between pb-4 border-b border-white/10">
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-zinc-600 sm:hidden" aria-hidden="true" />
+        <div className="flex items-center justify-between pb-3.5 border-b border-white/10">
           <h2 id="receive-modal-title" className="font-display text-base font-semibold">
             Receive & Account Details
           </h2>
@@ -45,7 +46,7 @@ export const ReceiveModal: React.FC<ReceiveModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-lg text-zinc-400 hover:bg-white/10 hover:text-white"
+            className="flex h-11 w-11 -mr-2 items-center justify-center rounded-xl text-zinc-400 hover:bg-white/10 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -59,7 +60,7 @@ export const ReceiveModal: React.FC<ReceiveModalProps> = ({
             <select
               value={account?.id}
               onChange={(e) => setSelectedId(e.target.value)}
-              className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-sm text-white"
+              className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-base sm:text-sm text-white"
             >
               {accounts.map((acc) => (
                 <option key={acc.id} value={acc.id}>
@@ -71,9 +72,9 @@ export const ReceiveModal: React.FC<ReceiveModalProps> = ({
 
           {account && (
             <div className="rounded-2xl border border-white/10 bg-[#131316] p-4 space-y-3 text-xs">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-zinc-400">Account Number</span>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1">
                   <span className="font-mono text-sm text-white tabular-nums">
                     {revealed ? account.accountNumber : maskAccountNumber(account.accountNumber)}
                   </span>
@@ -81,28 +82,28 @@ export const ReceiveModal: React.FC<ReceiveModalProps> = ({
                     type="button"
                     onClick={() => setRevealed((v) => !v)}
                     aria-label={revealed ? 'Hide account number' : 'Reveal account number'}
-                    className="p-1 text-zinc-400 hover:text-white"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-400 hover:text-white"
                   >
-                    {revealed ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                    {revealed ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleCopy('acc', account.accountNumber)}
                     aria-label="Copy account number"
-                    className="p-1 text-zinc-400 hover:text-white"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-400 hover:text-white"
                   >
                     {copiedKey === 'acc' ? (
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      <Check className="h-4 w-4 text-emerald-400" />
                     ) : (
-                      <Copy className="h-3.5 w-3.5" />
+                      <Copy className="h-4 w-4" />
                     )}
                   </button>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-zinc-400">Routing (ABA)</span>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1">
                   <span className="font-mono text-sm text-white tabular-nums">
                     {account.routingNumber}
                   </span>
@@ -110,12 +111,12 @@ export const ReceiveModal: React.FC<ReceiveModalProps> = ({
                     type="button"
                     onClick={() => handleCopy('rt', account.routingNumber)}
                     aria-label="Copy routing number"
-                    className="p-1 text-zinc-400 hover:text-white"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-400 hover:text-white"
                   >
                     {copiedKey === 'rt' ? (
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      <Check className="h-4 w-4 text-emerald-400" />
                     ) : (
-                      <Copy className="h-3.5 w-3.5" />
+                      <Copy className="h-4 w-4" />
                     )}
                   </button>
                 </div>
@@ -127,7 +128,7 @@ export const ReceiveModal: React.FC<ReceiveModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleCopy('iban', account.iban)}
-                    className="text-[#AB9FF2] hover:underline"
+                    className="py-1.5 px-2 text-[#AB9FF2] hover:underline"
                   >
                     {copiedKey === 'iban' ? 'Copied' : 'Copy IBAN'}
                   </button>
@@ -142,7 +143,7 @@ export const ReceiveModal: React.FC<ReceiveModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-full py-2.5 min-h-[42px] rounded-xl bg-[#AB9FF2] text-xs font-semibold text-[#131316] hover:bg-[#BFB6F7]"
+            className="w-full py-3 min-h-[44px] rounded-xl bg-[#AB9FF2] text-sm font-semibold text-[#131316] hover:bg-[#BFB6F7]"
           >
             Done
           </button>
@@ -192,15 +193,16 @@ export const DepositModal: React.FC<DepositModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div className="fixed inset-0 bg-black/70 backdrop-blur-xs" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="deposit-modal-title"
-        className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-[#1E1E22] p-6 text-white shadow-2xl"
+        className="relative z-10 w-full max-w-md rounded-t-3xl sm:rounded-2xl border border-white/10 bg-[#1E1E22] px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6 text-white shadow-2xl max-h-[90dvh] overflow-y-auto"
       >
-        <div className="flex items-center justify-between pb-4 border-b border-white/10">
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-zinc-600 sm:hidden" aria-hidden="true" />
+        <div className="flex items-center justify-between pb-3.5 border-b border-white/10">
           <h2 id="deposit-modal-title" className="font-display text-base font-semibold">
             Deposit Funds
           </h2>
@@ -208,13 +210,13 @@ export const DepositModal: React.FC<DepositModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-lg text-zinc-400 hover:bg-white/10 hover:text-white"
+            className="flex h-11 w-11 -mr-2 items-center justify-center rounded-xl text-zinc-400 hover:bg-white/10 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div>
             <label className="block text-xs font-medium text-zinc-300 mb-1.5">
               Destination Account
@@ -222,7 +224,7 @@ export const DepositModal: React.FC<DepositModalProps> = ({
             <select
               value={accountId}
               onChange={(e) => setAccountId(e.target.value)}
-              className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-sm text-white"
+              className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-base sm:text-sm text-white"
             >
               {accounts.map((acc) => (
                 <option key={acc.id} value={acc.id}>
@@ -239,7 +241,7 @@ export const DepositModal: React.FC<DepositModalProps> = ({
             <select
               value={source}
               onChange={(e) => setSource(e.target.value)}
-              className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-sm text-white"
+              className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-base sm:text-sm text-white"
             >
               <option value="Mobile Check Deposit">Mobile Check Deposit</option>
               <option value="External Bank Pull (ACH)">External Bank Pull (ACH)</option>
@@ -254,29 +256,30 @@ export const DepositModal: React.FC<DepositModalProps> = ({
             </label>
             <input
               type="number"
+              inputMode="decimal"
               min="0.01"
               step="0.01"
               placeholder="0.00"
               value={amountStr}
               onChange={(e) => setAmountStr(e.target.value)}
-              className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 font-mono text-sm text-white tabular-nums focus:border-[#AB9FF2] focus:outline-none"
+              className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 font-mono text-base sm:text-sm text-white tabular-nums focus:border-[#AB9FF2] focus:outline-none"
               autoFocus
             />
           </div>
 
           {error && <p className="text-xs text-rose-400">{error}</p>}
 
-          <div className="flex justify-end gap-2.5 pt-2">
+          <div className="grid grid-cols-2 sm:flex sm:justify-end gap-2.5 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 min-h-[40px] rounded-xl border border-white/10 text-xs font-medium text-zinc-300 hover:bg-white/5"
+              className="px-4 py-2.5 min-h-[44px] rounded-xl border border-white/10 text-xs font-medium text-zinc-300 hover:bg-white/5"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 min-h-[40px] rounded-xl bg-[#AB9FF2] text-xs font-semibold text-[#131316] hover:bg-[#BFB6F7]"
+              className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#AB9FF2] text-xs font-semibold text-[#131316] hover:bg-[#BFB6F7]"
             >
               Confirm Deposit
             </button>
@@ -364,15 +367,16 @@ export const QuickTransferModal: React.FC<QuickTransferModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div className="fixed inset-0 bg-black/70 backdrop-blur-xs" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="quick-transfer-title"
-        className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-[#1E1E22] p-6 text-white shadow-2xl"
+        className="relative z-10 w-full max-w-md rounded-t-3xl sm:rounded-2xl border border-white/10 bg-[#1E1E22] px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6 text-white shadow-2xl max-h-[90dvh] overflow-y-auto"
       >
-        <div className="flex items-center justify-between pb-4 border-b border-white/10">
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-zinc-600 sm:hidden" aria-hidden="true" />
+        <div className="flex items-center justify-between pb-3.5 border-b border-white/10">
           <h2 id="quick-transfer-title" className="font-display text-base font-semibold">
             Send Money
           </h2>
@@ -380,7 +384,7 @@ export const QuickTransferModal: React.FC<QuickTransferModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-lg text-zinc-400 hover:bg-white/10 hover:text-white"
+            className="flex h-11 w-11 -mr-2 items-center justify-center rounded-xl text-zinc-400 hover:bg-white/10 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -390,7 +394,7 @@ export const QuickTransferModal: React.FC<QuickTransferModalProps> = ({
           <button
             type="button"
             onClick={() => setMode('external')}
-            className={`py-1.5 text-xs font-medium rounded-lg ${
+            className={`min-h-[38px] py-1.5 text-xs font-medium rounded-lg ${
               mode === 'external' ? 'bg-[#AB9FF2] text-[#131316] font-semibold' : 'text-zinc-400'
             }`}
           >
@@ -399,7 +403,7 @@ export const QuickTransferModal: React.FC<QuickTransferModalProps> = ({
           <button
             type="button"
             onClick={() => setMode('internal')}
-            className={`py-1.5 text-xs font-medium rounded-lg ${
+            className={`min-h-[38px] py-1.5 text-xs font-medium rounded-lg ${
               mode === 'internal' ? 'bg-[#AB9FF2] text-[#131316] font-semibold' : 'text-zinc-400'
             }`}
           >
@@ -413,7 +417,7 @@ export const QuickTransferModal: React.FC<QuickTransferModalProps> = ({
             <select
               value={fromId}
               onChange={(e) => setFromId(e.target.value)}
-              className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-sm text-white"
+              className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-base sm:text-sm text-white"
             >
               {accounts.map((acc) => (
                 <option key={acc.id} value={acc.id}>
@@ -429,7 +433,7 @@ export const QuickTransferModal: React.FC<QuickTransferModalProps> = ({
               <select
                 value={toId}
                 onChange={(e) => setToId(e.target.value)}
-                className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-sm text-white"
+                className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-base sm:text-sm text-white"
               >
                 {accounts.map((acc) => (
                   <option key={acc.id} value={acc.id}>
@@ -444,7 +448,7 @@ export const QuickTransferModal: React.FC<QuickTransferModalProps> = ({
               <select
                 value={recipientId}
                 onChange={(e) => setRecipientId(e.target.value)}
-                className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-sm text-white"
+                className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-base sm:text-sm text-white"
               >
                 {recipients.map((rec) => (
                   <option key={rec.id} value={rec.id}>
@@ -459,12 +463,13 @@ export const QuickTransferModal: React.FC<QuickTransferModalProps> = ({
             <label className="block text-xs font-medium text-zinc-300 mb-1">Amount (USD)</label>
             <input
               type="number"
+              inputMode="decimal"
               min="0.01"
               step="0.01"
               placeholder="0.00"
               value={amountStr}
               onChange={(e) => setAmountStr(e.target.value)}
-              className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 font-mono text-sm text-white tabular-nums focus:border-[#AB9FF2] focus:outline-none"
+              className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 font-mono text-base sm:text-sm text-white tabular-nums focus:border-[#AB9FF2] focus:outline-none"
               autoFocus
             />
           </div>
@@ -476,23 +481,23 @@ export const QuickTransferModal: React.FC<QuickTransferModalProps> = ({
               placeholder="Reference note"
               value={memo}
               onChange={(e) => setMemo(e.target.value)}
-              className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-sm text-white"
+              className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-base sm:text-sm text-white"
             />
           </div>
 
           {error && <p className="text-xs text-rose-400">{error}</p>}
 
-          <div className="flex justify-end gap-2.5 pt-2">
+          <div className="grid grid-cols-2 sm:flex sm:justify-end gap-2.5 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 min-h-[40px] rounded-xl border border-white/10 text-xs font-medium text-zinc-300 hover:bg-white/5"
+              className="px-4 py-2.5 min-h-[44px] rounded-xl border border-white/10 text-xs font-medium text-zinc-300 hover:bg-white/5"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 min-h-[40px] rounded-xl bg-[#AB9FF2] text-xs font-semibold text-[#131316] hover:bg-[#BFB6F7]"
+              className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#AB9FF2] text-xs font-semibold text-[#131316] hover:bg-[#BFB6F7]"
             >
               Submit Transfer
             </button>
@@ -536,28 +541,29 @@ export const TransactionDrawer: React.FC<TransactionDrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-stretch sm:justify-end">
       <div className="fixed inset-0 bg-black/60 backdrop-blur-xs" onClick={onClose} />
       <aside
         role="dialog"
         aria-modal="true"
         aria-label="Transaction Details"
-        className="relative z-10 w-full max-w-md bg-[#18181C] text-white h-full border-l border-white/10 p-6 flex flex-col justify-between overflow-y-auto"
+        className="relative z-10 w-full sm:max-w-md bg-[#18181C] text-white rounded-t-3xl sm:rounded-none max-h-[90dvh] sm:max-h-none sm:h-full border-t sm:border-t-0 sm:border-l border-white/10 px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6 flex flex-col justify-between overflow-y-auto"
       >
         <div>
-          <div className="flex items-center justify-between pb-4 border-b border-white/10">
+          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-zinc-600 sm:hidden" aria-hidden="true" />
+          <div className="flex items-center justify-between pb-3.5 border-b border-white/10">
             <h2 className="font-display text-base font-semibold">Settlement Receipt</h2>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close drawer"
-              className="p-1.5 rounded-lg text-zinc-400 hover:bg-white/10 hover:text-white"
+              className="flex h-11 w-11 -mr-2 items-center justify-center rounded-xl text-zinc-400 hover:bg-white/10 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="py-6 border-b border-white/10">
+          <div className="py-5 border-b border-white/10">
             <p className="text-xs text-zinc-400">{transaction.merchant}</p>
             <p
               className={`mt-1.5 font-mono text-3xl font-semibold tabular-nums ${
@@ -573,7 +579,7 @@ export const TransactionDrawer: React.FC<TransactionDrawerProps> = ({
             </p>
           </div>
 
-          <dl className="py-5 space-y-3.5 text-xs border-b border-white/10">
+          <dl className="py-4 space-y-3 text-xs border-b border-white/10">
             <div className="flex justify-between gap-4">
               <dt className="text-zinc-400">Reference ID</dt>
               <dd className="font-mono font-medium text-white">{transaction.reference}</dd>
@@ -598,7 +604,7 @@ export const TransactionDrawer: React.FC<TransactionDrawerProps> = ({
             )}
           </dl>
 
-          <form onSubmit={handleSave} className="pt-5 space-y-3">
+          <form onSubmit={handleSave} className="pt-4 space-y-3">
             <label htmlFor="tx-memo-input" className="block text-xs font-medium text-zinc-300">
               Personal Ledger Note
             </label>
@@ -608,7 +614,7 @@ export const TransactionDrawer: React.FC<TransactionDrawerProps> = ({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Add an accounting memo or expense tag..."
-              className="w-full rounded-xl border border-white/10 bg-[#131316] p-3 text-sm text-white focus:border-[#AB9FF2] focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-[#131316] p-3 text-base sm:text-sm text-white focus:border-[#AB9FF2] focus:outline-none"
             />
             <div className="flex items-center justify-between gap-3">
               {saved ? (
@@ -621,7 +627,7 @@ export const TransactionDrawer: React.FC<TransactionDrawerProps> = ({
               )}
               <button
                 type="submit"
-                className="px-4 py-2 min-h-[38px] rounded-xl bg-[#AB9FF2] text-xs font-semibold text-[#131316]"
+                className="px-4 py-2.5 min-h-[42px] rounded-xl bg-[#AB9FF2] text-xs font-semibold text-[#131316]"
               >
                 Save Note
               </button>
@@ -632,7 +638,7 @@ export const TransactionDrawer: React.FC<TransactionDrawerProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="mt-6 w-full py-2.5 min-h-[42px] rounded-xl border border-white/10 text-xs font-medium text-zinc-300 hover:bg-white/5"
+          className="mt-5 w-full py-3 min-h-[44px] rounded-xl border border-white/10 text-xs font-medium text-zinc-300 hover:bg-white/5"
         >
           Close Receipt
         </button>

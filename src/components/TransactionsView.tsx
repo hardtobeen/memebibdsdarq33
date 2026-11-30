@@ -98,7 +98,7 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
             type="button"
             onClick={() => exportTransactionsToCsv(filtered, accountNames)}
             disabled={filtered.length === 0}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-xl border border-white/10 bg-white/5 text-xs font-medium text-white hover:bg-white/10 disabled:opacity-40 whitespace-nowrap self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-xl border border-white/10 bg-white/5 text-xs font-medium text-white hover:bg-white/10 disabled:opacity-40 whitespace-nowrap self-start sm:self-auto"
           >
             <Download className="h-3.5 w-3.5 text-[#AB9FF2]" />
             <span>Export CSV</span>
@@ -114,14 +114,14 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search merchant, reference, or note..."
               aria-label="Search transactions"
-              className="w-full h-10 rounded-xl border border-white/10 bg-[#131316] pl-9 pr-8 text-sm text-white placeholder:text-zinc-500 focus:border-[#AB9FF2] focus:outline-none"
+              className="w-full h-11 sm:h-10 rounded-xl border border-white/10 bg-[#131316] pl-9 pr-10 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-[#AB9FF2] focus:outline-none"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch('')}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white"
+                className="absolute right-1 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center text-zinc-400 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -133,7 +133,7 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
               aria-label="Filter by account"
               value={accountFilter}
               onChange={(e) => setAccountFilter(e.target.value)}
-              className="w-full h-10 rounded-xl border border-white/10 bg-[#131316] px-3 text-sm text-white"
+              className="w-full h-11 sm:h-10 rounded-xl border border-white/10 bg-[#131316] px-3 text-base sm:text-sm text-white"
             >
               <option value="all">All Accounts</option>
               {accounts.map((acc) => (
@@ -149,7 +149,7 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
               aria-label="Filter by category"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="w-full h-10 rounded-xl border border-white/10 bg-[#131316] px-3 text-sm text-white"
+              className="w-full h-11 sm:h-10 rounded-xl border border-white/10 bg-[#131316] px-3 text-base sm:text-sm text-white"
             >
               <option value="all">All Categories</option>
               {CATEGORIES.map((cat) => (
@@ -160,7 +160,7 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
             </select>
           </div>
 
-          <div className="lg:col-span-2 inline-flex h-10 p-1 rounded-xl border border-white/10 bg-[#131316]">
+          <div className="lg:col-span-2 inline-flex h-11 sm:h-10 p-1 rounded-xl border border-white/10 bg-[#131316]">
             {(
               [
                 { id: 'all', label: 'All' },
@@ -195,7 +195,7 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-4 px-4 py-2 min-h-[38px] rounded-xl bg-[#AB9FF2] text-xs font-semibold text-[#131316]"
+              className="mt-4 px-4 py-2 min-h-[44px] sm:min-h-[38px] rounded-xl bg-[#AB9FF2] text-xs font-semibold text-[#131316]"
             >
               Reset Filters
             </button>
@@ -210,7 +210,7 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
                 key={tx.id}
                 type="button"
                 onClick={() => onSelectTransaction(tx)}
-                className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-white/[0.03] transition-colors"
+                className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-white/[0.03] transition-colors"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <span
@@ -245,7 +245,7 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
                   </div>
                 </div>
 
-                <div className="text-right shrink-0 tabular-nums">
+                <div className="text-right shrink-0 tabular-nums max-w-[140px] sm:max-w-none">
                   <p
                     className={`font-mono text-sm font-semibold ${
                       isCredit ? 'text-emerald-400' : 'text-white'
@@ -254,7 +254,7 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
                     {isCredit ? `+${formatCurrency(tx.amount)}` : `-${formatCurrency(tx.amount)}`}
                   </p>
                   <p
-                    className={`text-[11px] ${
+                    className={`text-[11px] truncate ${
                       tx.status === 'Pending' ? 'text-amber-400' : 'text-zinc-500'
                     }`}
                   >

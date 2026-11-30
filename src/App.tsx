@@ -549,16 +549,16 @@ export default function App() {
     'Account';
 
   return (
-    <div className="min-h-screen bg-[#131316] text-zinc-100 pb-24">
+    <div className="min-h-[100dvh] bg-[#131316] text-zinc-100 pb-[calc(4.75rem+env(safe-area-inset-bottom))] sm:pb-24">
       {/* Compact Phantom-Inspired Top Bar */}
-      <header className="sticky top-0 z-30 h-14 bg-[#131316]/90 backdrop-blur-md border-b border-white/5">
-        <div className="mx-auto max-w-7xl h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)] bg-[#131316]/90 backdrop-blur-md border-b border-white/5">
+        <div className="mx-auto max-w-7xl h-12 sm:h-14 px-3 sm:px-6 flex items-center justify-between gap-3 sm:gap-4">
           {/* Left: Avatar + Account Switcher */}
-          <div className="relative">
+          <div className="relative min-w-0">
             <button
               type="button"
               onClick={() => setAccountMenuOpen((v) => !v)}
-              className="flex items-center gap-2.5 rounded-full py-1 pr-2 text-left hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AB9FF2]"
+              className="flex items-center gap-2.5 min-h-[44px] rounded-full py-1 pr-2 text-left hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AB9FF2]"
             >
               {!avatarFailed ? (
                 <img
@@ -566,20 +566,20 @@ export default function App() {
                   alt={USER_PROFILE.name}
                   referrerPolicy="no-referrer"
                   onError={() => setAvatarFailed(true)}
-                  className="h-9 w-9 rounded-full object-cover border border-white/15 shrink-0"
+                  className="h-8 w-8 sm:h-9 sm:w-9 rounded-full object-cover border border-white/15 shrink-0"
                 />
               ) : (
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#AB9FF2] text-xs font-bold text-[#131316] shrink-0">
-                  A1
+                <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-[#AB9FF2] text-xs font-bold text-[#131316] shrink-0">
+                  IU
                 </span>
               )}
 
               <div className="min-w-0">
-                <p className="text-[11px] text-zinc-400 leading-none">
+                <p className="text-[11px] text-zinc-400 leading-none truncate">
                   @indianuser
                 </p>
                 <div className="mt-0.5 flex items-center gap-1">
-                  <span className="font-display text-sm font-semibold text-white whitespace-nowrap truncate max-w-[160px] sm:max-w-none">
+                  <span className="font-display text-sm font-semibold text-white whitespace-nowrap truncate max-w-[150px] sm:max-w-none">
                     {activeAccountObj ? activeAccountObj.name : 'Main Wallet'}
                   </span>
                   <ChevronDown className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
@@ -593,7 +593,7 @@ export default function App() {
                   className="fixed inset-0 z-10"
                   onClick={() => setAccountMenuOpen(false)}
                 />
-                <div className="absolute left-0 mt-2 z-20 w-64 rounded-2xl border border-white/10 bg-[#1E1E22] p-2 shadow-2xl">
+                <div className="absolute left-0 mt-2 z-20 w-[min(18rem,calc(100vw-1.5rem))] rounded-2xl border border-white/10 bg-[#1E1E22] p-2 shadow-2xl">
                   <button
                     type="button"
                     onClick={() => {
@@ -666,12 +666,12 @@ export default function App() {
           </div>
 
           {/* Right: Scan/QR + Search icons matching screenshots */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 shrink-0">
             <button
               type="button"
               onClick={() => setReceiveOpen(true)}
               aria-label="Receive and account details"
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-300 hover:bg-white/5 hover:text-white transition-colors"
+              className="flex h-11 w-11 items-center justify-center rounded-xl text-zinc-300 hover:bg-white/5 hover:text-white transition-colors"
             >
               <ScanLine className="h-5 w-5" />
             </button>
@@ -679,7 +679,7 @@ export default function App() {
               type="button"
               onClick={() => setActiveTab('explore')}
               aria-label="Search payees and tools"
-              className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${
+              className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors ${
                 activeTab === 'explore'
                   ? 'bg-[#AB9FF2]/15 text-[#AB9FF2]'
                   : 'text-zinc-300 hover:bg-white/5 hover:text-white'
@@ -799,10 +799,10 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 right-4 z-50 flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#232329] px-4 py-3 text-xs font-medium text-white shadow-2xl"
+          className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] sm:bottom-20 right-4 left-4 sm:left-auto z-50 flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#232329] px-4 py-3 text-xs font-medium text-white shadow-2xl"
         >
           <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-          <span>{toastMessage}</span>
+          <span className="truncate">{toastMessage}</span>
         </div>
       )}
 
@@ -815,7 +815,7 @@ export default function App() {
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             role="status"
             aria-live="polite"
-            className="fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-24px)] max-w-md rounded-2xl border border-white/15 bg-[#232329]/95 backdrop-blur-md p-3.5 shadow-2xl"
+            className="fixed top-[max(0.75rem,env(safe-area-inset-top))] left-1/2 -translate-x-1/2 z-50 w-[calc(100%-24px)] max-w-md rounded-2xl border border-white/15 bg-[#232329]/95 backdrop-blur-md p-3.5 shadow-2xl"
           >
             <div className="flex items-start gap-3">
               {!elonAvatarFailed ? (
@@ -846,7 +846,7 @@ export default function App() {
                 type="button"
                 onClick={() => setElonNotifOpen(false)}
                 aria-label="Dismiss notification"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/10 hover:text-white"
+                className="flex h-11 w-11 -mr-1.5 -mt-1.5 shrink-0 items-center justify-center rounded-xl text-zinc-400 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>

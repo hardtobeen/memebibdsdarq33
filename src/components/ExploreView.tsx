@@ -103,16 +103,16 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search payees, bills, or banking tools..."
+            placeholder="Search payees, bills, or tools..."
             aria-label="Search payees and banking services"
-            className="w-full h-11 rounded-full border border-white/10 bg-[#1E1E22] pl-10 pr-9 text-sm text-white placeholder:text-zinc-500 focus:border-[#AB9FF2] focus:outline-none"
+            className="w-full h-11 rounded-full border border-white/10 bg-[#1E1E22] pl-10 pr-10 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-[#AB9FF2] focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white"
+              className="absolute right-1 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center text-zinc-400 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -219,7 +219,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onQuickSendToRecipient(rec.id)}
-                      className="px-4 py-2 min-h-[38px] rounded-xl bg-[#AB9FF2] text-xs font-semibold text-[#131316] hover:bg-[#BFB6F7] transition-colors whitespace-nowrap shrink-0"
+                      className="px-4 py-2 min-h-[44px] rounded-xl bg-[#AB9FF2] text-xs font-semibold text-[#131316] hover:bg-[#BFB6F7] transition-colors whitespace-nowrap shrink-0"
                     >
                       Send
                     </button>
@@ -289,7 +289,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                       type="button"
                       onClick={() => onPayBill(bill.id)}
                       aria-label={`Pay ${bill.payee}`}
-                      className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-zinc-200 hover:bg-[#AB9FF2] hover:text-[#131316] transition-colors shrink-0"
+                      className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-zinc-200 hover:bg-[#AB9FF2] hover:text-[#131316] transition-colors shrink-0"
                     >
                       <ArrowUpRight className="h-4 w-4" />
                     </button>

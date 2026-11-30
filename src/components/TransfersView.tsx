@@ -140,7 +140,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
             </p>
           </div>
 
-          <div className="inline-flex rounded-xl bg-[#131316] p-1 border border-white/5 shrink-0">
+          <div className="inline-flex rounded-xl bg-[#131316] p-1 border border-white/5 shrink-0 self-start sm:self-auto">
             <button
               type="button"
               onClick={() => {
@@ -148,7 +148,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
                 setFormError(null);
                 setReceiptRef(null);
               }}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
+              className={`px-3.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                 mode === 'internal'
                   ? 'bg-[#AB9FF2] text-[#131316] font-semibold'
                   : 'text-zinc-400 hover:text-white'
@@ -163,7 +163,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
                 setFormError(null);
                 setReceiptRef(null);
               }}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
+              className={`px-3.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                 mode === 'external'
                   ? 'bg-[#AB9FF2] text-[#131316] font-semibold'
                   : 'text-zinc-400 hover:text-white'
@@ -183,7 +183,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
               <select
                 value={fromAccountId}
                 onChange={(e) => setFromAccountId(e.target.value)}
-                className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-sm text-white focus:border-[#AB9FF2] focus:outline-none"
+                className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-base sm:text-sm text-white focus:border-[#AB9FF2] focus:outline-none"
               >
                 {accounts.map((acc) => (
                   <option key={acc.id} value={acc.id}>
@@ -206,7 +206,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
                 <select
                   value={toAccountId}
                   onChange={(e) => setToAccountId(e.target.value)}
-                  className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-sm text-white focus:border-[#AB9FF2] focus:outline-none"
+                  className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-base sm:text-sm text-white focus:border-[#AB9FF2] focus:outline-none"
                 >
                   {accounts.map((acc) => (
                     <option key={acc.id} value={acc.id}>
@@ -227,7 +227,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowNewRecipient((v) => !v)}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#AB9FF2] hover:underline"
+                    className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 px-2 -my-2 sm:my-0 text-xs font-medium text-[#AB9FF2] hover:underline"
                   >
                     <UserPlus className="h-3.5 w-3.5" />
                     <span>{showNewRecipient ? 'Cancel' : 'New Payee'}</span>
@@ -236,7 +236,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
                 <select
                   value={recipientId}
                   onChange={(e) => setRecipientId(e.target.value)}
-                  className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-sm text-white focus:border-[#AB9FF2] focus:outline-none"
+                  className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-base sm:text-sm text-white focus:border-[#AB9FF2] focus:outline-none"
                 >
                   {recipients.map((rec) => (
                     <option key={rec.id} value={rec.id}>
@@ -257,27 +257,28 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
                   placeholder="Recipient name"
                   value={newRecName}
                   onChange={(e) => setNewRecName(e.target.value)}
-                  className="h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-3 text-sm text-white"
+                  className="h-11 sm:h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-3 text-base sm:text-sm text-white"
                 />
                 <input
                   type="text"
                   placeholder="Bank name"
                   value={newRecBank}
                   onChange={(e) => setNewRecBank(e.target.value)}
-                  className="h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-3 text-sm text-white"
+                  className="h-11 sm:h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-3 text-base sm:text-sm text-white"
                 />
                 <input
                   type="text"
+                  inputMode="numeric"
                   placeholder="Account ending (4+ digits)"
                   value={newRecEnding}
                   onChange={(e) => setNewRecEnding(e.target.value)}
-                  className="h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-3 font-mono text-sm text-white"
+                  className="h-11 sm:h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-3 font-mono text-base sm:text-sm text-white"
                 />
                 <div className="flex gap-2">
                   <select
                     value={newRecType}
                     onChange={(e) => setNewRecType(e.target.value as Recipient['type'])}
-                    className="flex-1 h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-2.5 text-sm text-white"
+                    className="flex-1 h-11 sm:h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-2.5 text-base sm:text-sm text-white"
                   >
                     <option value="Individual">Individual</option>
                     <option value="Business">Business</option>
@@ -286,7 +287,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
                   <button
                     type="button"
                     onClick={handleCreateRecipient}
-                    className="px-3.5 h-10 rounded-xl bg-[#AB9FF2] text-xs font-semibold text-[#131316] whitespace-nowrap"
+                    className="px-4 h-11 sm:h-10 rounded-xl bg-[#AB9FF2] text-xs font-semibold text-[#131316] whitespace-nowrap"
                   >
                     Save
                   </button>
@@ -306,12 +307,13 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
                 </span>
                 <input
                   type="number"
+                  inputMode="decimal"
                   min="0.01"
                   step="0.01"
                   placeholder="0.00"
                   value={amountStr}
                   onChange={(e) => setAmountStr(e.target.value)}
-                  className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] pl-8 pr-3 font-mono text-sm text-white tabular-nums focus:border-[#AB9FF2] focus:outline-none"
+                  className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] pl-8 pr-3 font-mono text-base sm:text-sm text-white tabular-nums focus:border-[#AB9FF2] focus:outline-none"
                 />
               </div>
             </div>
@@ -348,7 +350,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
                   placeholder="e.g. Monthly reserve"
                   value={memo}
                   onChange={(e) => setMemo(e.target.value)}
-                  className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-sm text-white focus:border-[#AB9FF2] focus:outline-none"
+                  className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-base sm:text-sm text-white focus:border-[#AB9FF2] focus:outline-none"
                 />
               </div>
             )}
@@ -364,7 +366,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
                 placeholder="Invoice number or memo"
                 value={memo}
                 onChange={(e) => setMemo(e.target.value)}
-                className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-sm text-white focus:border-[#AB9FF2] focus:outline-none"
+                className="w-full h-11 rounded-xl border border-white/10 bg-[#131316] px-3 text-base sm:text-sm text-white focus:border-[#AB9FF2] focus:outline-none"
               />
             </div>
           )}
@@ -413,7 +415,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
           <button
             type="button"
             onClick={() => setShowNewBill((v) => !v)}
-            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-xl border border-white/10 bg-white/5 text-xs font-medium text-white hover:bg-white/10 whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-white/10 bg-white/5 text-xs font-medium text-white hover:bg-white/10 whitespace-nowrap"
           >
             <Plus className="h-3.5 w-3.5 text-[#AB9FF2]" />
             <span>{showNewBill ? 'Close' : 'Add Bill'}</span>
@@ -430,28 +432,29 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
               placeholder="Payee name"
               value={billPayee}
               onChange={(e) => setBillPayee(e.target.value)}
-              className="w-full h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-3 text-sm text-white"
+              className="w-full h-11 sm:h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-3 text-base sm:text-sm text-white"
             />
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input
                 type="number"
+                inputMode="decimal"
                 min="1"
                 step="0.01"
                 placeholder="Amount"
                 value={billAmount}
                 onChange={(e) => setBillAmount(e.target.value)}
-                className="h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-3 font-mono text-sm text-white"
+                className="h-11 sm:h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-3 font-mono text-base sm:text-sm text-white"
               />
               <input
                 type="date"
                 value={billDue}
                 onChange={(e) => setBillDue(e.target.value)}
-                className="h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-2 text-xs text-white"
+                className="h-11 sm:h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-2.5 text-base sm:text-xs text-white"
               />
               <select
                 value={billFreq}
                 onChange={(e) => setBillFreq(e.target.value as ScheduledBill['frequency'])}
-                className="h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-2 text-xs text-white"
+                className="h-11 sm:h-10 rounded-xl border border-white/10 bg-[#1E1E22] px-2.5 text-base sm:text-xs text-white"
               >
                 <option value="Monthly">Monthly</option>
                 <option value="Quarterly">Quarterly</option>
@@ -460,7 +463,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
             </div>
             <button
               type="submit"
-              className="w-full h-10 rounded-xl bg-[#AB9FF2] text-xs font-semibold text-[#131316]"
+              className="w-full h-11 sm:h-10 rounded-xl bg-[#AB9FF2] text-xs font-semibold text-[#131316]"
             >
               Save Bill
             </button>
@@ -490,7 +493,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
                   role="switch"
                   aria-checked={bill.autopay}
                   onClick={() => onToggleAutopay(bill.id)}
-                  className="inline-flex items-center gap-2 text-xs text-zinc-300 py-1"
+                  className="inline-flex items-center gap-2 text-xs text-zinc-300 min-h-[44px] sm:min-h-0 py-1"
                 >
                   <span
                     className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
@@ -514,7 +517,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onPayBill(bill.id)}
-                    className="px-3.5 py-1.5 min-h-[36px] rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-white hover:bg-[#AB9FF2] hover:text-[#131316] transition-colors whitespace-nowrap"
+                    className="px-4 py-2 min-h-[44px] sm:min-h-[36px] rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-white hover:bg-[#AB9FF2] hover:text-[#131316] transition-colors whitespace-nowrap"
                   >
                     Pay Now
                   </button>

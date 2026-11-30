@@ -23,7 +23,7 @@ const BASELINE_MONTHS: { key: string; label: string; baseInflow: number; baseOut
 ];
 
 export const CashFlowChart: React.FC<CashFlowChartProps> = ({ transactions }) => {
-  const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
 
   const data: MonthDatum[] = useMemo(() => {
     const map: Record<string, { inflow: number; outflow: number }> = {};
@@ -55,7 +55,7 @@ export const CashFlowChart: React.FC<CashFlowChartProps> = ({ transactions }) =>
     return Math.ceil(peak / 5000) * 5000;
   }, [data]);
 
-  const activeItem = data.find((d) => d.key === hoveredKey) || data[data.length - 1];
+  const activeItem = data.find((d) => d.key === selectedKey) || data[data.length - 1];
 
   const chartHeight = 180;
   const chartWidth = 540;
@@ -69,7 +69,7 @@ export const CashFlowChart: React.FC<CashFlowChartProps> = ({ transactions }) =>
   const yTicks = [0, maxVal * 0.5, maxVal];
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-[#1E1E22] p-5">
+    <section className="rounded-2xl border border-white/10 bg-[#1E1E22] p-4 sm:p-5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-white/10">
         <div>
           <h2 className="font-display text-sm font-semibold text-white">
@@ -80,7 +80,7 @@ export const CashFlowChart: React.FC<CashFlowChartProps> = ({ transactions }) =>
           </p>
         </div>
 
-        <div className="flex items-center gap-5 text-xs tabular-nums">
+        <div className="flex flex-wrap items-center gap-4 sm:gap-5 text-xs tabular-nums">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-xs bg-[#AB9FF2]" />
             <span className="text-zinc-400">In</span>
@@ -98,10 +98,10 @@ export const CashFlowChart: React.FC<CashFlowChartProps> = ({ transactions }) =>
         </div>
       </div>
 
-      <div className="mt-4 w-full overflow-x-auto">
+      <div className="mt-4 w-full">
         <svg
           viewBox={`0 0 ${chartWidth} ${chartHeight}`}
-          className="w-full min-w-[400px] h-auto select-none"
+          className="w-full h-auto select-none"
           role="img"
           aria-label="Six-month cash flow grouped bar chart"
         >
@@ -121,7 +121,7 @@ export const CashFlowChart: React.FC<CashFlowChartProps> = ({ transactions }) =>
                   x={padLeft - 8}
                   y={y + 4}
                   textAnchor="end"
-                  className="fill-zinc-500 text-[10px] font-mono tabular-nums"
+                  className="fill-zinc-500 text-[11px] font-mono tabular-nums"
                 >
                   {formatCompactCurrency(tick)}
                 </text>
@@ -140,13 +140,13 @@ export const CashFlowChart: React.FC<CashFlowChartProps> = ({ transactions }) =>
 
             const inflowY = padTop + innerHeight - inflowHeight;
             const outflowY = padTop + innerHeight - outflowHeight;
-            const isHovered = hoveredKey === datum.key;
+            const isActive = activeItem.key === datum.key;
 
             return (
               <g
                 key={datum.key}
-                onMouseEnter={() => setHoveredKey(datum.key)}
-                onMouseLeave={() => setHoveredKey(null)}
+                onMouseEnter={() => setSelectedKey(datum.key)}
+                onClick={() => setSelectedKey(datum.key)}
                 className="cursor-pointer"
               >
                 <rect
@@ -155,7 +155,7 @@ export const CashFlowChart: React.FC<CashFlowChartProps> = ({ transactions }) =>
                   width={slotWidth * 0.84}
                   height={innerHeight + 24}
                   rx="8"
-                  fill={isHovered ? 'rgba(255,255,255,0.04)' : 'transparent'}
+                  fill={isActive ? 'rgba(255,255,255,0.04)' : 'transparent'}
                 />
                 <rect
                   x={groupCenter - barWidth - barGap / 2}
@@ -163,7 +163,7 @@ export const CashFlowChart: React.FC<CashFlowChartProps> = ({ transactions }) =>
                   width={barWidth}
                   height={inflowHeight}
                   rx="4"
-                  fill={isHovered ? '#BFB6F7' : '#AB9FF2'}
+                  fill={isActive ? '#BFB6F7' : '#AB9FF2'}
                 />
                 <rect
                   x={groupCenter + barGap / 2}
@@ -171,14 +171,14 @@ export const CashFlowChart: React.FC<CashFlowChartProps> = ({ transactions }) =>
                   width={barWidth}
                   height={outflowHeight}
                   rx="4"
-                  fill={isHovered ? '#71717A' : '#3F3F46'}
+                  fill={isActive ? '#71717A' : '#3F3F46'}
                 />
                 <text
                   x={groupCenter}
                   y={padTop + innerHeight + 18}
                   textAnchor="middle"
-                  className={`text-[11px] font-medium ${
-                    isHovered ? 'fill-white' : 'fill-zinc-400'
+                  className={`text-[12px] font-medium ${
+                    isActive ? 'fill-white' : 'fill-zinc-400'
                   }`}
                 >
                   {datum.label}

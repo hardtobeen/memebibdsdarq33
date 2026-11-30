@@ -98,7 +98,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <p className="text-xs font-medium text-zinc-400">
             {activeAccount ? activeAccount.name : 'Total Cash & Reserves'}
           </p>
-          <p className="mt-1.5 font-display text-4xl sm:text-[42px] font-bold tracking-tight text-white tabular-nums">
+          <p className="mt-1.5 font-display text-[34px] sm:text-[42px] font-bold tracking-tight text-white tabular-nums">
             {formatCurrency(displayedBalance)}
           </p>
           <div className="mt-2 inline-flex items-center justify-center gap-2 text-sm tabular-nums">
@@ -122,11 +122,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </section>
 
         {/* 4-Button Action Row (Receive, Send, Transfer, Deposit) */}
-        <section className="grid grid-cols-4 gap-2.5">
+        <section className="grid grid-cols-4 gap-2 sm:gap-2.5">
           <button
             type="button"
             onClick={onOpenReceive}
-            className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-white/5 bg-[#1E1E22] py-3.5 px-2 min-h-[74px] hover:bg-[#27272D] active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AB9FF2]"
+            className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-white/5 bg-[#1E1E22] py-3.5 px-1.5 sm:px-2 min-h-[74px] hover:bg-[#27272D] active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AB9FF2]"
           >
             <QrCode className="h-5 w-5 text-[#AB9FF2]" />
             <span className="text-xs font-medium text-zinc-200 whitespace-nowrap">
@@ -137,7 +137,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <button
             type="button"
             onClick={onOpenSend}
-            className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-white/5 bg-[#1E1E22] py-3.5 px-2 min-h-[74px] hover:bg-[#27272D] active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AB9FF2]"
+            className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-white/5 bg-[#1E1E22] py-3.5 px-1.5 sm:px-2 min-h-[74px] hover:bg-[#27272D] active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AB9FF2]"
           >
             <Send className="h-5 w-5 text-[#AB9FF2]" />
             <span className="text-xs font-medium text-zinc-200 whitespace-nowrap">
@@ -148,7 +148,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigateTab('transfer')}
-            className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-white/5 bg-[#1E1E22] py-3.5 px-2 min-h-[74px] hover:bg-[#27272D] active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AB9FF2]"
+            className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-white/5 bg-[#1E1E22] py-3.5 px-1.5 sm:px-2 min-h-[74px] hover:bg-[#27272D] active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AB9FF2]"
           >
             <ArrowLeftRight className="h-5 w-5 text-[#AB9FF2]" />
             <span className="text-xs font-medium text-zinc-200 whitespace-nowrap">
@@ -159,7 +159,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <button
             type="button"
             onClick={onOpenDeposit}
-            className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-white/5 bg-[#1E1E22] py-3.5 px-2 min-h-[74px] hover:bg-[#27272D] active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AB9FF2]"
+            className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-white/5 bg-[#1E1E22] py-3.5 px-1.5 sm:px-2 min-h-[74px] hover:bg-[#27272D] active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AB9FF2]"
           >
             <DollarSign className="h-5 w-5 text-[#AB9FF2]" />
             <span className="text-xs font-medium text-zinc-200 whitespace-nowrap">
@@ -192,7 +192,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               type="button"
               onClick={() => setBannerDismissed(true)}
               aria-label="Dismiss notice"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/5 hover:text-white"
+              className="flex h-11 w-11 -mr-1.5 shrink-0 items-center justify-center rounded-xl text-zinc-400 hover:bg-white/5 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -245,7 +245,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectAccount('all')}
-                className="text-xs font-medium text-[#AB9FF2] hover:underline"
+                className="min-h-[44px] sm:min-h-0 px-2 inline-flex items-center text-xs font-medium text-[#AB9FF2] hover:underline"
               >
                 Show All
               </button>
@@ -307,12 +307,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <CashFlowChart transactions={transactions} />
 
         <section className="rounded-2xl border border-white/10 bg-[#1E1E22] overflow-hidden">
-          <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
-            <div>
+          <div className="flex items-center justify-between px-4 sm:px-5 py-4 border-b border-white/10">
+            <div className="min-w-0 pr-2">
               <h2 className="font-display text-sm font-semibold text-white">
                 Recent Activity
               </h2>
-              <p className="text-xs text-zinc-400 mt-0.5">
+              <p className="text-xs text-zinc-400 mt-0.5 truncate">
                 {activeAccount
                   ? `Filtered to ${activeAccount.name}`
                   : 'All accounts · Tap any row for receipt details'}
@@ -321,7 +321,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigateTab('activity')}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#AB9FF2] hover:text-[#BFB6F7] whitespace-nowrap py-1.5 px-2.5 rounded-lg hover:bg-white/5"
+              className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-xs font-medium text-[#AB9FF2] hover:text-[#BFB6F7] whitespace-nowrap py-1.5 px-2.5 rounded-lg hover:bg-white/5 shrink-0"
             >
               <span>See All</span>
               <ChevronRight className="h-3.5 w-3.5" />
@@ -336,7 +336,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   key={tx.id}
                   type="button"
                   onClick={() => onSelectTransaction(tx)}
-                  className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-white/[0.03] transition-colors"
+                  className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-white/[0.03] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span

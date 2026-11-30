@@ -27,9 +27,9 @@ export const MobileNavDock: React.FC<MobileNavDockProps> = ({
   return (
     <nav
       aria-label="Primary Navigation"
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#18181B]/95 backdrop-blur-md"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#18181B]/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="mx-auto max-w-xl grid grid-cols-5 items-center h-16 px-2">
+      <div className="mx-auto max-w-xl grid grid-cols-5 items-center h-14 sm:h-16 px-1 sm:px-2">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -47,7 +47,7 @@ export const MobileNavDock: React.FC<MobileNavDockProps> = ({
               }`}
             >
               <Icon className={`h-5 w-5 ${isActive ? 'stroke-[2.25]' : 'stroke-[1.75]'}`} />
-              <span className="mt-1 text-[10px] font-medium tracking-tight">
+              <span className="mt-0.5 text-[10px] font-medium tracking-tight leading-none">
                 {tab.label}
               </span>
             </button>
